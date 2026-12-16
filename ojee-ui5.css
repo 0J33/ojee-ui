@@ -1017,3 +1017,8 @@ small,.err small,.oj-err small,.oj-off small{overflow-wrap:anywhere}
 .cl-table td{padding:10px 14px;line-height:1.5}
 .cl-table td code{background:var(--oj-raised)}
 .cl-md blockquote{padding:2px 0 2px 14px;border-left-width:3px}
+/* xterm measures its cell from a hidden element that inherits text styles:
+   the body's letter-spacing made it measure narrower than it draws, so a
+   full row ran ~6px past the screen and the last column was cut. */
+.xterm,.xterm *{letter-spacing:normal}
+.xterm .xterm-helpers,.xterm .xterm-char-measure-element{letter-spacing:0 !important;font-weight:400}
