@@ -42,7 +42,11 @@
     "ojee-ui3.js",
     "ojee-ui5.css",
     "icons3.svg",
-    "fonts/"
+    "fonts/",
+    "ui4-mosaic.png",
+    "ui4-mosaic-2.png",
+    "ui4-mosaic-3.png",
+    "ui4-mosaic-4.png"
   ],
   "scripts": {
     "check:contrast": "node tests/check-contrast.mjs",

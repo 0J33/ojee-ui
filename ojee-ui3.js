@@ -422,6 +422,25 @@ function scrub(c, ind, e) {
   addEventListener('pointercancel', done, true);
 }
 
+/* ojee-ui5.css stays the last stylesheet: sheets added later (a module's own,
+   on mount) go in just before it. It is never moved, because a moved <link>
+   is dropped and fetched again, and for that moment the old look shows. */
+if (typeof document !== 'undefined' && !W.__ojeeUi5Order) {
+  W.__ojeeUi5Order = true;
+  const head = document.head;
+  const sheet = (n) => n && (n.nodeName === 'STYLE' || (n.nodeName === 'LINK' && /stylesheet/i.test(n.rel || '')));
+  const ui5 = () => document.getElementById('ojee-ui5');
+  const before = (n) => { const l = ui5(); return sheet(n) && l && l.parentNode === head && n !== l ? l : null; };
+  const ac = head.appendChild.bind(head); const ib = head.insertBefore.bind(head); const ap = head.append.bind(head);
+  head.appendChild = (n) => { const l = before(n); return l ? ib(n, l) : ac(n); };
+  head.insertBefore = (n, ref) => { const l = before(n); return ib(n, ref == null && l ? l : ref); };
+  head.append = (...ns) => { for (const n of ns) { const l = before(n); if (l) ib(n, l); else ap(n); } };
+  new MutationObserver((ms) => {
+    const l = ui5(); if (!l) return;
+    for (const m of ms) for (const n of m.addedNodes) if (sheet(n) && n.parentNode === head && (l.compareDocumentPosition(n) & Node.DOCUMENT_POSITION_FOLLOWING)) ib(n, l);
+  }).observe(head, { childList: true });
+}
+
 if (typeof document !== 'undefined' && !W.__ojeeGlideOn) {
   W.__ojeeGlideOn = true;
   // Keep indicators right whenever the page changes, whoever rendered it.
