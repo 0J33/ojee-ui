@@ -1,5 +1,67 @@
 # ojee-ui
 
+## Version 5 — ojee UI, cyan zone (2026-12, `ojee-ui5.css`)
+
+The current look, shared with pitvisor.ojee.net. A layer over v3: same class
+names and token names, re-valued, so a page built on v3 takes it by adding one
+`<link>` after everything else:
+
+```html
+<link rel="stylesheet" href="ojee-ui3.css">
+<link rel="stylesheet" href="app.css">          <!-- the app's own sheet -->
+<link rel="stylesheet" href="ojee-ui5.css" id="ojee-ui5">
+<link rel="preload" href="fonts/Manrope-Variable.woff2" as="font" type="font/woff2" crossorigin>
+```
+
+| File | What it is |
+|---|---|
+| `ojee-ui5.css` | tokens (`--oj-*`, plus the v3 tokens re-valued), type, every v3 component re-voiced, the top-nav track and phone dock, grouped lists, loading and error cards, scrollbars, and sections that re-voice each console module |
+| `ojee-ui3.css`, `ojee-ui3.js` | the base the layer sits on (v3 classes, the sliding indicator for `.seg`, `.vtabs`, `.tabbar`, `.side`, `.ojnav`) |
+| `fonts/Manrope-Variable.woff2` | Manrope, self-hosted (OFL, `fonts/OFL-Manrope.txt`) |
+
+### Tokens
+
+| Token | Dark | Use |
+|---|---|---|
+| `--oj-page` | `#000000` | the page |
+| `--oj-card` | `#161616` | every panel; 24px corners, no border |
+| `--oj-tile` | `#1e1e1e` | tiles and groups inside a card |
+| `--oj-raised` | `#262626` | hover, pressed, chips |
+| `--oj-well` | `#0c0c0c` | inputs |
+| `--oj-pri` / `--oj-on-pri` | white / black | primary and selected: the white pill |
+| `--oj-zone` / `--oj-zone-ink` | `#22d3ee` / `#67e8f9` | state only: live, current, next, focus, progress |
+| `--oj-lime` | `#d4ff3f` | the data line in charts |
+| `--oj-rose` | `#ff5ca8` | errors |
+
+Light values are paired under `:root` and `[data-theme="light"]`.
+
+### Rules
+
+- One face, Manrope; sentence case; tabular numbers; heavy figures with grey
+  units. Geist Mono only in terminals, logs, code and file paths.
+- Everything pressable is a pill or a circle and scales to .97 on press. A
+  strip of options is one dark track with the white pill sliding inside it.
+- No borders, glows, coloured shadows or colour washes. Depth comes from the
+  surface steps; popovers get one dark shadow.
+- Text wraps. Figures, labels, notes and captions never get cut or ellipsised
+  by the layout; a wide table scrolls inside its card.
+- Nothing animates on a re-render: no entrance motion or pings on content that
+  polls. Re-render chrome in place (morph) so a press under way still lands.
+- Scrollbars are a thin capsule with no arrows, clear of rounded corners. Do
+  not set `scrollbar-color`/`scrollbar-width` where `::-webkit-scrollbar` is
+  supported: Chrome then ignores the custom bar and draws one with arrows.
+- Focus is a 2px cyan outline; only controls get pill-shaped focus.
+- Load `ojee-ui5.css` last and never move its `<link>`: a host that adds sheets
+  later inserts them before it. A moved `<link>` is fetched again and the old
+  look flashes for that moment.
+- Designed states: loading (pulsing zone dot, elapsed pill), error (rose dot,
+  white "Try again" pill), offline (grey dot), skeleton shimmer.
+
+Copies: the console (`ojee-console/public/`) and each module's `public/`
+vendor these files; this repo is the source of truth.
+
+---
+
 ## Version 3 — the 2026-11 console redesign (`ojee-ui3.css`)
 
 The console's current look: Geist + Geist Mono, neutral greys, one electric-cyan

@@ -1,7 +1,7 @@
 {
   "name": "ojee-ui",
-  "version": "1.1.0",
-  "description": "Terminal-instrument-cluster design system. One CSS file, no runtime dependencies, fully themeable through tokens.",
+  "version": "1.3.0",
+  "description": "ojee UI design system: Manrope, black and charcoal surfaces, white pills, cyan for state. One CSS layer, no runtime dependencies.",
   "license": "MIT",
   "author": "ojee <https://ojee.net>",
   "repository": {
@@ -26,7 +26,10 @@
     "./v2": "./ojee-ui2.css",
     "./chrome": "./chrome.js",
     "./standalone.html": "./standalone.html",
-    "./themes/*": "./themes/*"
+    "./themes/*": "./themes/*",
+    "./v3": "./ojee-ui3.css",
+    "./v5": "./ojee-ui5.css",
+    "./v3.js": "./ojee-ui3.js"
   },
   "files": [
     "ojee-ui.css",
@@ -34,7 +37,12 @@
     "chrome.js",
     "standalone.html",
     "themes/",
-    "README.md"
+    "README.md",
+    "ojee-ui3.css",
+    "ojee-ui3.js",
+    "ojee-ui5.css",
+    "icons3.svg",
+    "fonts/"
   ],
   "scripts": {
     "check:contrast": "node tests/check-contrast.mjs",
