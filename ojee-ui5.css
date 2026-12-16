@@ -990,3 +990,30 @@ small,.err small,.oj-err small,.oj-off small{overflow-wrap:anywhere}
 .cl-compose{align-items:flex-end;gap:8px}
 .cl-compose .cl-attach{height:44px;width:44px;border-radius:50%}
 .cl-scroll:focus,.cl-scroll:focus-visible{outline:none}
+
+/* ---------- claude: accounts wrap, terminal gutter, chat markdown rhythm ---------- */
+.acct{display:flex !important;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px}
+.acct .nm{flex:1 1 auto;min-width:0;white-space:normal !important;overflow:visible !important;flex-wrap:wrap;row-gap:4px}
+.acct .st{margin-left:auto;text-align:right;display:inline-flex;align-items:center;gap:6px}
+.acct .sub{flex-basis:100%;white-space:normal !important;overflow:visible !important;text-overflow:clip !important}
+/* xterm sizes its columns from its parent minus this padding, so the
+   scrollbar always has its own gutter, however xterm measured it. */
+.cl-xterm .xterm,.term .xterm{padding-right:12px;box-sizing:border-box}
+.xterm .xterm-viewport::-webkit-scrollbar{width:12px}
+.xterm .xterm-viewport::-webkit-scrollbar-thumb{border-width:3px;background-color:#3a3a3a}
+.xterm .xterm-viewport::-webkit-scrollbar-track{margin:6px 0}
+.cl-md{line-height:1.6}
+.cl-md>*+*,.cl-md>*+p,.cl-md>p+*{margin-top:12px}
+.cl-md>:is(h1,h2,h3,h4,h5,h6){margin-top:20px;font-weight:700;letter-spacing:-.02em}
+.cl-md>:is(h1,h2,h3,h4,h5,h6)+*{margin-top:8px}
+.cl-md ul,.cl-md ol{padding-left:22px}
+.cl-md li+li{margin-top:6px}
+.cl-md li>ul,.cl-md li>ol{margin-top:6px}
+.cl-md code{background:var(--oj-raised);padding:2px 6px;border-radius:6px;font-size:.86em}
+.cl-md :is(.cl-table,.cl-code){margin-top:14px}
+.cl-md>:is(.cl-table,.cl-code)+*{margin-top:14px}
+.cl-table{padding:6px 4px}
+.cl-table th{padding:10px 14px 8px}
+.cl-table td{padding:10px 14px;line-height:1.5}
+.cl-table td code{background:var(--oj-raised)}
+.cl-md blockquote{padding:2px 0 2px 14px;border-left-width:3px}
