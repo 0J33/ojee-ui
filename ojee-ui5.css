@@ -1031,5 +1031,4 @@ small,.err small,.oj-err small,.oj-off small{overflow-wrap:anywhere}
 .topbar>.ojr{grid-column:3;justify-self:end;margin:0}
 @container app (min-width:700px){.topbar{padding-left:max(32px,var(--safe-l),calc((100% - 1440px)/2 + 32px));padding-right:max(32px,var(--safe-r),calc((100% - 1440px)/2 + 32px))}}
 @container app (min-width:1200px){.topbar{padding-left:max(48px,calc((100% - 1440px)/2 + 48px));padding-right:max(48px,calc((100% - 1440px)/2 + 48px))}}
-@container app (max-width:1599px){.oj-search span,.oj-search kbd{display:none}.oj-search{min-width:0;width:40px;padding:0;justify-content:center}}
-@container app (min-width:1600px){.oj-search{min-width:0;padding-right:16px}.oj-search kbd{display:none}}
+@container app (max-width:1439px){.oj-search span,.oj-search kbd{display:none}.oj-search{min-width:0;width:40px;padding:0;justify-content:center}}
